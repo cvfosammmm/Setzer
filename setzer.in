@@ -50,6 +50,8 @@ class MainApplicationController(Adw.Application):
 
             self.activate()
             self.is_active = True
+        else:
+            self.main_window.present()
 
         # open first session file if any
         for file in files:
@@ -85,6 +87,8 @@ class MainApplicationController(Adw.Application):
 
             self.activate()
             self.is_active = True
+        else:
+            self.main_window.present()
 
     def activate(self):
         # setup gettext
