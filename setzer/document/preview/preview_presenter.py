@@ -109,8 +109,9 @@ class PreviewPresenter(object):
     #@timer
     def draw_page_background_and_outline(self, ctx):
         Gdk.cairo_set_source_rgba(ctx, ColorManager.get_ui_color('borders'))
-        ctx.rectangle(- self.preview.layout.border_width, - self.preview.layout.border_width, self.preview.layout.page_width + 2 * self.preview.layout.border_width, self.preview.layout.page_height + 2 * self.preview.layout.border_width)
-        ctx.fill()
+        ctx.rectangle(- self.preview.layout.border_width / 2, - self.preview.layout.border_width / 2, self.preview.layout.page_width + self.preview.layout.border_width, self.preview.layout.page_height + self.preview.layout.border_width)
+        ctx.set_line_width(self.preview.layout.border_width)
+        ctx.stroke()
 
         if self.preview.recolor_pdf:
             Gdk.cairo_set_source_rgba(ctx, ColorManager.get_ui_color('view_bg_color'))
@@ -133,6 +134,7 @@ class PreviewPresenter(object):
         ctx.scale(factor, factor)
 
         ctx.set_source_surface(surface, 0, 0)
+        ctx.get_source().set_filter(cairo.Filter.BILINEAR)
         ctx.rectangle(0, 0, self.preview.layout.page_width / factor, self.preview.layout.page_height / factor)
         ctx.fill()
 
